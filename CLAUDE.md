@@ -39,4 +39,5 @@ No feature currently in progress.
 - [Frontend: architecture & component map](docs/agent/frontend.md) — routing, pages, components, types, test conventions, backend communication
 - [Data model](docs/agent/data-model.md) — schemas, key risk scenarios, where to find full inventory
 - [API reference](docs/agent/api.md) — endpoints, request/response shapes, SSE format
+- [Audit loop](docs/agent/audit.md) — a fresh session audits finished work before it is committed: owner prompts, findings, report format
 - [Deployment](docs/agent/deployment.md) — deploy script, Dockerfile constraints, Node version requirements, MCR mirror limitations, demo auth toggle workflows
