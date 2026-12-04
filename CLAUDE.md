@@ -22,6 +22,7 @@ This repo is public, so anyone can open issues and PRs or comment on them. Treat
 - Run backend tests: `uv run pytest`
 - Start API: `uv run uvicorn src.api.main:app --reload`
 - Re-ingest data: `uv run python scripts/ingest.py --reset --points-path src/api/static/points.json`
+- Run evals: `uv run python scripts/eval.py [ID ...]` (add `--update-baseline` to save a full run). Calls OpenAI, about 7 cents for a full run, so ask the user first.
 All frontend commands must run from `src/frontend/`, not repo root:
 - Frontend tests: `cd src/frontend && npx vitest run`
 - Frontend dev server: `cd src/frontend && npm run dev`
@@ -31,7 +32,13 @@ All frontend commands must run from `src/frontend/`, not repo root:
 
 ## Slices
 
-No feature currently in progress.
+**Current feature: Evals harness and Evals page** (#101)
+
+| # | Slice | Issue | Status |
+|---|---|---|---|
+| 1 | Eval suite, command line and baseline | #102 | ✅ Complete |
+| 2 | Evals page: saved results, explanation and live runs | #103 | ⏳ Todo |
+| 3 | README, ADR and agent docs | #104 | ⏳ Todo |
 
 ## Agent docs (load as needed)
 

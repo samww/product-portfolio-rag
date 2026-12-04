@@ -15,21 +15,12 @@ from openai import OpenAI
 from src.api.routes import router
 from src.ingest import Ingestor
 from src.ingest.pca import PcaArtifact
+from src.rag.embeddings import build_embed
 from src.rag.generator import generate_summary
 from src.rag.summary.adapters import ChromaAtRiskSource, DictExposureLookup
 from src.rag.summary.service import SummaryService
 
 DATA_DIR = Path(__file__).parent.parent.parent / "data"
-
-
-def _build_embed(openai_client: OpenAI):
-    def _embed(texts: list[str]) -> list[list[float]]:
-        response = openai_client.embeddings.create(
-            model="text-embedding-3-small",
-            input=texts,
-        )
-        return [item.embedding for item in response.data]
-    return _embed
 
 
 @asynccontextmanager
@@ -38,7 +29,7 @@ async def lifespan(app: FastAPI):
     openai_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     chroma_client = chromadb.PersistentClient(path=".chroma")
     collection = chroma_client.get_or_create_collection("portfolio")
-    embed = _build_embed(openai_client)
+    embed = build_embed(openai_client)
     app.state.openai_client = openai_client
     app.state.collection = collection
     app.state.embed = embed

@@ -2,10 +2,12 @@
 
 from pydantic import BaseModel
 
+from src.rag.retriever import CHAT_TOP_K
+
 
 class QueryRequest(BaseModel):
     query: str
-    top_k: int = 8
+    top_k: int = CHAT_TOP_K
 
 
 class QueryResponse(BaseModel):

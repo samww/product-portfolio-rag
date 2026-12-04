@@ -1,0 +1,924 @@
+{
+  "date": "2026-12-04",
+  "chat_model": "gpt-6.1-terra",
+  "embedding_model": "text-embedding-3-small",
+  "top_k": 8,
+  "results": [
+    {
+      "id": "authservice-owner",
+      "type": "lookup",
+      "question": "Who owns AuthService?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "AuthService",
+        "LearningPortal",
+        "ProcurementHub",
+        "ContractVault",
+        "ClientPortal",
+        "OffboardingFlow",
+        "InsightHub",
+        "CoreDataWarehouse",
+        "DataLicensing",
+        "PublicAffairsResearch",
+        "CustomerSatisfaction Suite",
+        "AudienceAnalytics",
+        "CorporateReporting",
+        "HealthcareResearch",
+        "MediaMeasurement",
+        "RetailInsights"
+      ],
+      "answer": "AuthService is owned by **Platform Engineering**."
+    },
+    {
+      "id": "coredatawarehouse-cost",
+      "type": "lookup",
+      "question": "What is the total annual cost of CoreDataWarehouse?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "CoreDataWarehouse",
+        "DataLicensing",
+        "CostTracker",
+        "CompetitiveIntelligence",
+        "RetailInsights",
+        "ReportFactory",
+        "BrandTracking Platform",
+        "WorkforceModel",
+        "CustomerSatisfaction Suite",
+        "FieldworkServices",
+        "CorporateReporting",
+        "LongitudinalStudies",
+        "DataMapper",
+        "ForecastTool",
+        "BillingEngine",
+        "DeliveryTracker"
+      ],
+      "answer": "The annual cost of **CoreDataWarehouse** is **$1,200,000**."
+    },
+    {
+      "id": "billingengine-technology",
+      "type": "lookup",
+      "question": "What technology is BillingEngine built with?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 4,
+        "total": 4,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "BillingEngine",
+        "SurveyEngine",
+        "CoreDataWarehouse",
+        "BriefManager",
+        "CustomerSatisfaction Suite",
+        "TechnologyAdoption",
+        "WebCollect",
+        "ReportFactory",
+        "CallCentre Suite",
+        "DataLicensing",
+        "PanelIQ",
+        "CompetitiveIntelligence",
+        "RetailInsights",
+        "BrandTracking Platform",
+        "HealthcareResearch",
+        "AudienceAnalytics"
+      ],
+      "answer": "BillingEngine is built with Python, FastAPI, PostgreSQL, and the Sage Intacct API."
+    },
+    {
+      "id": "mediameasurement-arr",
+      "type": "lookup",
+      "question": "What is the annual recurring revenue of MediaMeasurement?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "MediaMeasurement",
+        "AudienceAnalytics",
+        "BrandTracking Platform",
+        "CorporateReporting",
+        "RetailInsights",
+        "TechnologyAdoption",
+        "DataLicensing",
+        "CompetitiveIntelligence",
+        "CostTracker",
+        "SegmentBuilder",
+        "DiaryTracker",
+        "ReportFactory",
+        "CoreDataWarehouse",
+        "BillingEngine",
+        "PanelIQ",
+        "ForecastTool"
+      ],
+      "answer": "MediaMeasurement has annual recurring revenue (ARR) of **$5,100,000**."
+    },
+    {
+      "id": "callcentre-contract-end",
+      "type": "lookup",
+      "question": "When does the Genesys PureConnect contract for CallCentre Suite expire?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "CallCentre Suite",
+        "CustomerSatisfaction Suite",
+        "AuthService",
+        "FieldworkServices",
+        "ProcurementHub",
+        "DataLicensing",
+        "CompetitiveIntelligence",
+        "RetailInsights",
+        "ContractVault",
+        "ConsumerPanel",
+        "ObservabilityStack",
+        "BillingEngine",
+        "CorporateReporting",
+        "HealthcareResearch",
+        "ClientPortal",
+        "SurveyEngine"
+      ],
+      "answer": "The Genesys PureConnect contract for **CallCentre Suite** expires in **December 2026**."
+    },
+    {
+      "id": "consumerpanel-roi",
+      "type": "lookup",
+      "question": "What is the ROI ratio of ConsumerPanel?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "ConsumerPanel",
+        "RetailInsights",
+        "AudienceAnalytics",
+        "BrandTracking Platform",
+        "PanelIQ",
+        "MediaMeasurement",
+        "LongitudinalStudies",
+        "HealthcareResearch",
+        "CompetitiveIntelligence",
+        "WebCollect",
+        "SampleRouter",
+        "SegmentBuilder",
+        "ClientPortal",
+        "DiaryTracker",
+        "SurveyEngine",
+        "FieldOps"
+      ],
+      "answer": "ConsumerPanel’s ROI ratio is **1.769** (approximately **1.77**)."
+    },
+    {
+      "id": "datalicensing-revenue-at-risk",
+      "type": "dependency",
+      "question": "How much revenue is at risk from the DataLicensing product's infrastructure dependencies?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 3,
+        "total": 3,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 2,
+        "total": 2,
+        "missing": []
+      },
+      "retrieved": [
+        "DataLicensing",
+        "CompetitiveIntelligence",
+        "TechnologyAdoption",
+        "FieldworkServices",
+        "AuthService",
+        "RetailInsights",
+        "CorporateReporting",
+        "CoreDataWarehouse",
+        "AudienceAnalytics",
+        "CustomerSatisfaction Suite",
+        "CostTracker",
+        "CallCentre Suite",
+        "ReportFactory",
+        "ObservabilityStack",
+        "DataMapper",
+        "BillingEngine"
+      ],
+      "answer": "**DataLicensing has $6.2 million in revenue at risk.** Its direct application dependencies are **CoreDataWarehouse, APIGateway, and ClientPortal**. The critical-risk dependency is **AuthService**, reached through CoreDataWarehouse and ClientPortal."
+    },
+    {
+      "id": "authservice-revenue-at-risk",
+      "type": "dependency",
+      "question": "What is the total revenue at risk from AuthService?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "AuthService",
+        "DataLicensing",
+        "CorporateReporting",
+        "RetailInsights",
+        "PublicAffairsResearch",
+        "CustomerSatisfaction Suite",
+        "TechnologyAdoption",
+        "AudienceAnalytics",
+        "HealthcareResearch",
+        "LearningPortal",
+        "ProcurementHub",
+        "BillingEngine",
+        "ClientPortal",
+        "InsightHub",
+        "ContractVault",
+        "CoreDataWarehouse"
+      ],
+      "answer": "**AuthService has $43.8 million in ARR at risk**, according to its application record.\n\nThe supplied product records identify $25.5 million of that exposure:\n\n- **DataLicensing — $6.2m:** CoreDataWarehouse and ClientPortal depend on AuthService; APIGateway is also a direct dependency.\n- **CorporateReporting — $0.9m:** ClientPortal depends on AuthService; ReportFactory and DeliveryTracker are also direct dependencies.\n- **RetailInsights — $4.6m:** SurveyEngine, InsightHub and CoreDataWarehouse depend on AuthService; SegmentBuilder is also a direct dependency.\n- **PublicAffairsResearch — $1.1m:** SurveyEngine and WebCollect depend on AuthService; ReportFactory is also a direct dependency.\n- **CustomerSatisfaction Suite — $3.8m:** SurveyEngine, WebCollect and CoreDataWarehouse depend on AuthService; ReportFactory is also a direct dependency.\n- **TechnologyAdoption — $3.3m:** AuthService is a direct dependency, alongside SurveyEngine, WebCollect and DataMapper.\n- **AudienceAnalytics — $2.9m:** PanelIQ, InsightHub and CoreDataWarehouse depend on AuthService; SegmentBuilder is also a direct dependency.\n- **HealthcareResearch — $2.7m:** SurveyEngine, PanelIQ, ClientPortal and CoreDataWarehouse depend on AuthService.\n\nThe supplied product records do not identify the remaining $18.3 million of AuthService’s reported exposure."
+    },
+    {
+      "id": "callcentre-products",
+      "type": "dependency",
+      "question": "Which product depends on CallCentre Suite, and how much revenue does that put at risk?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 2,
+        "total": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "CallCentre Suite",
+        "FieldworkServices",
+        "CustomerSatisfaction Suite",
+        "CompetitiveIntelligence",
+        "CorporateReporting",
+        "DataLicensing",
+        "RetailInsights",
+        "BrandTracking Platform",
+        "HealthcareResearch",
+        "AuthService",
+        "CoreDataWarehouse",
+        "BillingEngine",
+        "CostTracker",
+        "ForecastTool",
+        "ReportFactory",
+        "SurveyEngine"
+      ],
+      "answer": "**FieldworkServices** depends directly on **CallCentre Suite**, putting **$1.6 million in annual revenue at risk**. CallCentre Suite is high risk and end-of-life in 2026; it also depends on **SampleRouter**."
+    },
+    {
+      "id": "clientportal-dependencies",
+      "type": "dependency",
+      "question": "Which applications does ClientPortal depend on directly?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 3,
+        "total": 3,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "ClientPortal",
+        "InsightHub",
+        "LearningPortal",
+        "ConsumerPanel",
+        "DevPortal",
+        "AuthService",
+        "PanelIQ",
+        "APIGateway",
+        "DataLicensing",
+        "CorporateReporting",
+        "PublicAffairsResearch",
+        "FieldworkServices",
+        "WebCollect",
+        "HealthcareResearch",
+        "CustomerSatisfaction Suite",
+        "CompetitiveIntelligence"
+      ],
+      "answer": "**ClientPortal** directly depends on **ReportFactory**, **AuthService**, and **APIGateway**."
+    },
+    {
+      "id": "samplerouter-dependents",
+      "type": "dependency",
+      "question": "Which applications depend directly on SampleRouter?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 3,
+        "total": 3,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "SampleRouter",
+        "FieldOps",
+        "PanelIQ",
+        "RetailInsights",
+        "DiaryTracker",
+        "CallCentre Suite",
+        "APIGateway",
+        "ConsumerPanel",
+        "TechnologyAdoption",
+        "SurveyEngine",
+        "BriefManager",
+        "CustomerSatisfaction Suite",
+        "CompetitiveIntelligence",
+        "MediaMeasurement",
+        "PublicAffairsResearch",
+        "FieldworkServices"
+      ],
+      "answer": "The applications that depend directly on **SampleRouter** are:\n\n- **FieldOps**\n- **DiaryTracker**\n- **CallCentre Suite**"
+    },
+    {
+      "id": "longitudinalstudies-authservice-link",
+      "type": "dependency",
+      "question": "LongitudinalStudies does not use AuthService directly. Which of its direct dependencies connects it to AuthService?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 2,
+        "total": 2,
+        "missing": []
+      },
+      "retrieved": [
+        "LongitudinalStudies",
+        "LearningPortal",
+        "AuthService",
+        "InsightHub",
+        "ClientPortal",
+        "BriefManager",
+        "DiaryTracker",
+        "ProcurementHub",
+        "CustomerSatisfaction Suite",
+        "WebCollect",
+        "RetailInsights",
+        "DataLicensing",
+        "TechnologyAdoption",
+        "BrandTracking Platform",
+        "HealthcareResearch",
+        "PublicAffairsResearch"
+      ],
+      "answer": "**CoreDataWarehouse** connects LongitudinalStudies to AuthService:\n\nLongitudinalStudies → CoreDataWarehouse → AuthService\n\nLongitudinalStudies’ other direct dependencies are DiaryTracker and DataMapper. AuthService is rated Critical, and LongitudinalStudies has $1.8 million in revenue at risk."
+    },
+    {
+      "id": "critical-or-high-risk",
+      "type": "aggregate",
+      "question": "Which applications have a Critical or High risk rating?",
+      "result": "known_gap",
+      "answer_score": {
+        "passed": false,
+        "found": 2,
+        "total": 3,
+        "missing": [
+          "ForecastTool"
+        ],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": false,
+        "met": 2,
+        "total": 3,
+        "missing": [
+          "ForecastTool"
+        ]
+      },
+      "retrieved": [
+        "AuthService",
+        "TechnologyAdoption",
+        "CompetitiveIntelligence",
+        "HealthcareResearch",
+        "AudienceAnalytics",
+        "BrandTracking Platform",
+        "CorporateReporting",
+        "DataLicensing",
+        "CustomerSatisfaction Suite",
+        "CallCentre Suite",
+        "FieldOps",
+        "ProcurementHub",
+        "InsightHub",
+        "CoreDataWarehouse",
+        "DiaryTracker",
+        "SampleRouter"
+      ],
+      "answer": "- **AuthService** — Critical risk.\n- **CallCentre Suite** — High risk."
+    },
+    {
+      "id": "highest-roi",
+      "type": "aggregate",
+      "question": "Which products have the highest ROI relative to their application costs?",
+      "result": "known_gap",
+      "answer_score": {
+        "passed": false,
+        "found": 0,
+        "total": 3,
+        "missing": [
+          "DataLicensing",
+          "MediaMeasurement",
+          "ConsumerPanel"
+        ],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": false,
+        "met": 0,
+        "total": 3,
+        "missing": [
+          "DataLicensing",
+          "MediaMeasurement",
+          "ConsumerPanel"
+        ]
+      },
+      "retrieved": [
+        "CompetitiveIntelligence",
+        "RetailInsights",
+        "BrandTracking Platform",
+        "FieldworkServices",
+        "CorporateReporting",
+        "HealthcareResearch",
+        "TechnologyAdoption",
+        "PublicAffairsResearch",
+        "CostTracker",
+        "ReportFactory",
+        "CoreDataWarehouse",
+        "FieldOps",
+        "PanelIQ",
+        "BillingEngine",
+        "SegmentBuilder",
+        "InsightHub"
+      ],
+      "answer": "The products with the highest ROI ratios relative to application costs are:\n\n1. **RetailInsights** — 1.586\n2. **TechnologyAdoption** — 1.422\n3. **BrandTracking Platform** — 1.361"
+    },
+    {
+      "id": "costs-exceed-revenue",
+      "type": "aggregate",
+      "question": "Are there any products where application costs exceed the revenue they support?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 6,
+        "total": 6,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 6,
+        "total": 6,
+        "missing": []
+      },
+      "retrieved": [
+        "CompetitiveIntelligence",
+        "PublicAffairsResearch",
+        "FieldworkServices",
+        "CorporateReporting",
+        "HealthcareResearch",
+        "DataLicensing",
+        "LongitudinalStudies",
+        "BrandTracking Platform",
+        "CostTracker",
+        "BillingEngine",
+        "CoreDataWarehouse",
+        "ReportFactory",
+        "ForecastTool",
+        "CallCentre Suite",
+        "FieldOps",
+        "AuthService"
+      ],
+      "answer": "Yes. Application costs exceed ARR for six products:\n\n| Product | ARR | Application costs | Excess cost |\n|---|---:|---:|---:|\n| CompetitiveIntelligence | $2,200,000 | $2,255,000 | $55,000 |\n| PublicAffairsResearch | $1,100,000 | $1,547,000 | $447,000 |\n| FieldworkServices | $1,600,000 | $1,812,000 | $212,000 |\n| CorporateReporting | $900,000 | $1,242,000 | $342,000 |\n| HealthcareResearch | $2,700,000 | $3,055,000 | $355,000 |\n| LongitudinalStudies | $1,800,000 | $2,170,000 | $370,000 |"
+    },
+    {
+      "id": "no-named-owner",
+      "type": "aggregate",
+      "question": "Which applications have no named owner?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 3,
+        "total": 3,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 3,
+        "total": 3,
+        "missing": []
+      },
+      "retrieved": [
+        "OffboardingFlow",
+        "ContractVault",
+        "AuthService",
+        "PublicAffairsResearch",
+        "AudienceAnalytics",
+        "CompetitiveIntelligence",
+        "MediaMeasurement",
+        "FieldworkServices",
+        "CoreDataWarehouse",
+        "DataLicensing",
+        "ForecastTool",
+        "CorporateReporting",
+        "TechnologyAdoption",
+        "FieldOps",
+        "DiaryTracker",
+        "PanelIQ"
+      ],
+      "answer": "The applications with no named owner are:\n\n- **OffboardingFlow** — HR\n- **ContractVault** — Client Services\n- **ForecastTool** — Finance"
+    },
+    {
+      "id": "approaching-end-of-life",
+      "type": "aggregate",
+      "question": "Which applications are approaching end-of-life?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "CallCentre Suite",
+        "AuthService",
+        "FieldworkServices",
+        "LongitudinalStudies",
+        "TechnologyAdoption",
+        "AudienceAnalytics",
+        "DataLicensing",
+        "CompetitiveIntelligence",
+        "PublicAffairsResearch",
+        "HealthcareResearch",
+        "OffboardingFlow",
+        "FieldOps",
+        "PanelIQ",
+        "DiaryTracker",
+        "CoreDataWarehouse",
+        "SurveyEngine"
+      ],
+      "answer": "- **CallCentre Suite** — end-of-life in 2026. Its Genesys PureConnect vendor contract expires in December 2026, with no renewal path. No replacement plan is formalised."
+    },
+    {
+      "id": "recently-modernised",
+      "type": "aggregate",
+      "question": "Which applications have been recently modernised and what savings did that deliver?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 2,
+        "total": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 1,
+        "total": 1,
+        "missing": []
+      },
+      "retrieved": [
+        "ReportFactory",
+        "FieldworkServices",
+        "TechnologyAdoption",
+        "RetailInsights",
+        "CustomerSatisfaction Suite",
+        "CompetitiveIntelligence",
+        "CorporateReporting",
+        "CostTracker",
+        "DataLicensing",
+        "BrandTracking Platform",
+        "CallCentre Suite",
+        "CoreDataWarehouse",
+        "ClientPortal",
+        "BillingEngine",
+        "BriefManager",
+        "ProcurementHub"
+      ],
+      "answer": "**ReportFactory** was modernised in 2024, moving from a legacy on-premise Java/Oracle stack to a cloud-native Python/FastAPI service. The migration delivered **$118,000 in net annual savings**: licence costs fell by $168,000, while cloud costs rose by $50,000."
+    },
+    {
+      "id": "overlapping-capabilities",
+      "type": "aggregate",
+      "question": "Are there applications with overlapping capabilities that could be consolidated?",
+      "result": "known_gap",
+      "answer_score": {
+        "passed": false,
+        "found": 2,
+        "total": 3,
+        "missing": [
+          "ForecastTool / WorkforceModel"
+        ],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": false,
+        "met": 2,
+        "total": 3,
+        "missing": [
+          "ForecastTool / WorkforceModel"
+        ]
+      },
+      "retrieved": [
+        "CompetitiveIntelligence",
+        "FieldOps",
+        "FieldworkServices",
+        "CustomerSatisfaction Suite",
+        "CallCentre Suite",
+        "SegmentBuilder",
+        "PanelIQ",
+        "AudienceAnalytics",
+        "DataLicensing",
+        "PublicAffairsResearch",
+        "HealthcareResearch",
+        "InsightHub",
+        "RetailInsights",
+        "CoreDataWarehouse",
+        "SampleRouter",
+        "QuotaManager"
+      ],
+      "answer": "Yes. The portfolio identifies two capability overlaps:\n\n- **SegmentBuilder and PanelIQ** both support audience profiling and segment definition. Rationalisation has been noted as a way to reduce maintenance burden; consolidation has been raised informally but not prioritised.\n- **InsightHub and ClientPortal** both provide clients with self-service access to data and visualisations. The overlap has been noted, but there is no consolidation plan."
+    },
+    {
+      "id": "coredatawarehouse-products",
+      "type": "aggregate",
+      "question": "Which products depend directly on CoreDataWarehouse?",
+      "result": "known_gap",
+      "answer_score": {
+        "passed": false,
+        "found": 7,
+        "total": 9,
+        "missing": [
+          "BrandTracking Platform",
+          "AudienceAnalytics"
+        ],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": false,
+        "met": 7,
+        "total": 9,
+        "missing": [
+          "BrandTracking Platform",
+          "AudienceAnalytics"
+        ]
+      },
+      "retrieved": [
+        "CoreDataWarehouse",
+        "DataLicensing",
+        "DataMapper",
+        "WorkforceModel",
+        "CompetitiveIntelligence",
+        "CostTracker",
+        "LongitudinalStudies",
+        "FieldworkServices",
+        "InsightHub",
+        "RetailInsights",
+        "CustomerSatisfaction Suite",
+        "MediaMeasurement",
+        "DiaryTracker",
+        "ReportFactory",
+        "HealthcareResearch",
+        "QuotaManager"
+      ],
+      "answer": "The products that directly depend on **CoreDataWarehouse** are:\n\n- DataLicensing\n- CompetitiveIntelligence\n- LongitudinalStudies\n- RetailInsights\n- CustomerSatisfaction Suite\n- MediaMeasurement\n- HealthcareResearch"
+    },
+    {
+      "id": "hr-applications",
+      "type": "aggregate",
+      "question": "Which applications belong to the HR division?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 5,
+        "total": 5,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieval_score": {
+        "passed": true,
+        "met": 5,
+        "total": 5,
+        "missing": []
+      },
+      "retrieved": [
+        "OrgDesigner",
+        "FieldworkServices",
+        "OnboardingFlow",
+        "WorkforceModel",
+        "OffboardingFlow",
+        "LearningPortal",
+        "FieldOps",
+        "HealthcareResearch",
+        "TechnologyAdoption",
+        "InsightHub",
+        "RetailInsights",
+        "CoreDataWarehouse",
+        "CorporateReporting",
+        "CustomerSatisfaction Suite",
+        "BrandTracking Platform",
+        "AudienceAnalytics"
+      ],
+      "answer": "The HR division applications are:\n\n- **OrgDesigner**\n- **OnboardingFlow**\n- **WorkforceModel**\n- **OffboardingFlow**\n- **LearningPortal**"
+    },
+    {
+      "id": "mediameasurement-churn",
+      "type": "unanswerable",
+      "question": "What is the customer churn rate for MediaMeasurement?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieved": [
+        "MediaMeasurement",
+        "AudienceAnalytics",
+        "BrandTracking Platform",
+        "CustomerSatisfaction Suite",
+        "CompetitiveIntelligence",
+        "ConsumerPanel",
+        "RetailInsights",
+        "TechnologyAdoption",
+        "DiaryTracker",
+        "SegmentBuilder",
+        "CostTracker",
+        "QuotaManager",
+        "CoreDataWarehouse",
+        "SurveyEngine",
+        "PanelIQ",
+        "ReportFactory"
+      ],
+      "answer": "I cannot determine this from the portfolio data."
+    },
+    {
+      "id": "datalicensing-arr-2023",
+      "type": "unanswerable",
+      "question": "What was DataLicensing's annual recurring revenue in 2023?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieved": [
+        "DataLicensing",
+        "TechnologyAdoption",
+        "RetailInsights",
+        "CorporateReporting",
+        "AudienceAnalytics",
+        "CustomerSatisfaction Suite",
+        "CompetitiveIntelligence",
+        "FieldworkServices",
+        "CostTracker",
+        "CoreDataWarehouse",
+        "ObservabilityStack",
+        "ReportFactory",
+        "DataMapper",
+        "BillingEngine",
+        "CallCentre Suite",
+        "ForecastTool"
+      ],
+      "answer": "I cannot determine this from the portfolio data."
+    },
+    {
+      "id": "insighthub-region",
+      "type": "unanswerable",
+      "question": "Which cloud region does InsightHub run in?",
+      "result": "pass",
+      "answer_score": {
+        "passed": true,
+        "found": 1,
+        "total": 1,
+        "missing": [],
+        "unexpected": []
+      },
+      "retrieved": [
+        "InsightHub",
+        "ClientPortal",
+        "PanelIQ",
+        "CoreDataWarehouse",
+        "RetailInsights",
+        "APIGateway",
+        "ProcurementHub",
+        "CompetitiveIntelligence",
+        "LearningPortal",
+        "CostTracker",
+        "AudienceAnalytics",
+        "BrandTracking Platform",
+        "HealthcareResearch",
+        "DataLicensing",
+        "CustomerSatisfaction Suite",
+        "ConsumerPanel"
+      ],
+      "answer": "I cannot determine this from the portfolio data."
+    }
+  ]
+}

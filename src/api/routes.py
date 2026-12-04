@@ -8,7 +8,7 @@ from fastapi.responses import StreamingResponse
 from src.api.models import QueryRequest, QueryResponse
 from src.rag.generator import generate_answer, generate_answer_stream
 from src.rag.models import SummaryReport
-from src.rag.retriever import retrieve, retrieve_by_vector, parse_doc_source
+from src.rag.retriever import CHAT_TOP_K, retrieve, retrieve_by_vector, parse_doc_source
 from src.ingest.pca import project
 
 router = APIRouter()
@@ -38,7 +38,7 @@ async def summarise(request: Request):
 
 
 @router.get("/query/stream")
-async def query_stream(query: str, top_k: int = 8, request: Request = None):
+async def query_stream(query: str, top_k: int = CHAT_TOP_K, request: Request = None):
     docs = retrieve(
         query,
         request.app.state.collection,

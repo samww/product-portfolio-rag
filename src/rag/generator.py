@@ -42,25 +42,28 @@ class GeneratedAnswer:
     sources: list[str]
 
 
+def _chat_request(query: str, retrieved_docs: list[RetrievedDoc]) -> dict:
+    """The request behind every chat answer. Shared so the evals test what chat sends."""
+    context = "\n\n---\n\n".join(doc.document for doc in retrieved_docs)
+    return {
+        "model": CHAT_MODEL,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {query}"},
+        ],
+        "reasoning_effort": CHAT_REASONING_EFFORT,
+        "temperature": 0,
+    }
+
+
 def generate_answer(
     query: str,
     retrieved_docs: list[RetrievedDoc],
     openai_client: OpenAI,
 ) -> GeneratedAnswer:
     """Call GPT-6.1 Terra with retrieved context and return answer + source names."""
-    context = "\n\n---\n\n".join(doc.document for doc in retrieved_docs)
     sources = [parse_doc_source(doc)[1] for doc in retrieved_docs]
-
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {query}"},
-    ]
-    completion = openai_client.chat.completions.create(
-        model=CHAT_MODEL,
-        messages=messages,
-        reasoning_effort=CHAT_REASONING_EFFORT,
-        temperature=0,
-    )
+    completion = openai_client.chat.completions.create(**_chat_request(query, retrieved_docs))
     answer = completion.choices[0].message.content
     return GeneratedAnswer(answer=answer, sources=sources)
 
@@ -90,18 +93,7 @@ def generate_answer_stream(
     openai_client: OpenAI,
 ) -> Iterator[str]:
     """Stream GPT-6.1 Terra token deltas for the given query and retrieved context."""
-    context = "\n\n---\n\n".join(doc.document for doc in retrieved_docs)
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {query}"},
-    ]
-    stream = openai_client.chat.completions.create(
-        model=CHAT_MODEL,
-        messages=messages,
-        reasoning_effort=CHAT_REASONING_EFFORT,
-        temperature=0,
-        stream=True,
-    )
+    stream = openai_client.chat.completions.create(**_chat_request(query, retrieved_docs), stream=True)
     for chunk in stream:
         delta = chunk.choices[0].delta.content
         if delta:
