@@ -32,11 +32,12 @@ TAG="$(date -u '+%Y%m%d%H%M%S')"
 IMAGE="${ACR_SERVER}/${APP_NAME}:${TAG}"
 
 echo "Building image $IMAGE ..."
-az acr build \
+az acr run \
     --registry "$ACR_NAME" \
     --resource-group "$RESOURCE_GROUP" \
-    --image "${APP_NAME}:${TAG}" \
-    --build-arg "OPENAI_API_KEY=${OPENAI_API_KEY}" \
+    --file acr-task.yaml \
+    --set "image=${APP_NAME}:${TAG}" \
+    --set-secret "openai_api_key=${OPENAI_API_KEY}" \
     "$REPO_ROOT"
 
 # -- 3. Get ACR admin credentials ---------------------------------------------

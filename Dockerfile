@@ -28,14 +28,14 @@ COPY data/ data/
 # Copy built frontend from Stage 1 (vite outputs to src/api/static)
 COPY --from=frontend-build /app/src/api/static src/api/static
 
-# Stage 3: Run ingestion — bakes ChromaDB, pca.npz, points.json. Isolated so the
-# OPENAI_API_KEY build-arg does not appear in the final image's layer history.
+# Stage 3: Run ingestion — bakes ChromaDB, pca.npz, points.json. The key is a build
+# secret, not an ARG: BuildKit prints ARG values in the build output.
 FROM python-base AS ingest
-ARG OPENAI_API_KEY
-RUN OPENAI_API_KEY="$OPENAI_API_KEY" \
+RUN --mount=type=secret,id=openai_api_key,required=true \
+    OPENAI_API_KEY="$(cat /run/secrets/openai_api_key)" \
     uv run python scripts/ingest.py --reset --points-path src/api/static/points.json
 
-# Stage 4: Final runtime — no ARG, no ENV for OPENAI_API_KEY. Copy ingest artifacts only.
+# Stage 4: Final runtime — never sees the build secret. Copy ingest artifacts only.
 FROM python-base AS runtime
 COPY --from=ingest /app/.chroma /app/.chroma
 COPY --from=ingest /app/src/api/static/points.json /app/src/api/static/points.json

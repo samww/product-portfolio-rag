@@ -6,7 +6,11 @@ All deploy and auth scripts must use standard ASCII characters only. Do not use 
 
 ## How deploys work
 
-`scripts/deploy.ps1` (Windows) / `scripts/deploy-mac.sh` (Mac/Linux) runs `az acr build` -- the Docker image is built in Azure's cloud (ACR Tasks), not locally. No local Docker daemon is required.
+`scripts/deploy.ps1` (Windows) / `scripts/deploy-mac.sh` (Mac/Linux) runs `az acr run` with the task file `acr-task.yaml` -- the Docker image is built in Azure's cloud (ACR Tasks), not locally. No local Docker daemon is required.
+
+Do not switch back to `az acr build`: it uses the legacy builder, which fails on the Dockerfile's secret mount (`the --mount option requires BuildKit`). The task file turns BuildKit on with `DOCKER_BUILDKIT=1`.
+
+`az` uses `.dockerignore` to decide what to upload, but it ignores any rule that ends in a slash: `scratch/` would upload the folder, `scratch` keeps it out. Docker accepts both forms, so write every rule without the trailing slash.
 
 ## Dockerfile: Node base image
 
@@ -22,19 +26,28 @@ FROM node:22-slim AS frontend-build
 
 ### Why not the MCR mirror
 
-`mcr.microsoft.com/mirror/docker/library/node` only carries tags up to Node 20 -- `node:22-slim` fails with `manifest unknown`. `az acr build` pulls from Docker Hub directly without rate-limit issues at personal deploy cadence.
+`mcr.microsoft.com/mirror/docker/library/node` only carries tags up to Node 20 -- `node:22-slim` fails with `manifest unknown`. ACR Tasks pulls from Docker Hub directly without rate-limit issues at personal deploy cadence.
 
 ## Ingestion is build-time only
 
-All three ingestion artifacts (ChromaDB collection, `.chroma/pca.npz`, `src/api/static/points.json`) are baked into the Docker image at build time. The runtime entrypoint (`scripts/start.sh`) is a single `exec uvicorn` line — it does not call `ingest.py` or make any OpenAI embedding calls on startup. `OPENAI_API_KEY` must be available at image build time (passed as `--build-arg`) so `scripts/ingest.py` can call the embedding API.
+All three ingestion artifacts (ChromaDB collection, `.chroma/pca.npz`, `src/api/static/points.json`) are baked into the Docker image at build time. The runtime entrypoint (`scripts/start.sh`) is a single `exec uvicorn` line — it does not call `ingest.py` or make any OpenAI embedding calls on startup. `OPENAI_API_KEY` must be available at image build time (passed as a build secret) so `scripts/ingest.py` can call the embedding API.
+
+### How the key reaches the build
+
+The `ingest` stage mounts the key as the BuildKit secret `openai_api_key` and reads it from `/run/secrets/openai_api_key`. Never pass it as a build argument: BuildKit prints `ARG` values in the build output.
+
+- **Local:** `docker-compose.yml` defines the secret from `OPENAI_API_KEY`, which Compose reads from `.env` (a shell variable of the same name wins).
+- **Azure:** the deploy scripts pass it with `--set-secret`, and `acr-task.yaml` hands it to `docker build --secret`.
+
+Changing the key does not invalidate Docker's cached `ingest` layer. The build fails if the secret is missing.
 
 ### Dockerfile stage layout
 
-The Python side is split into three stages so the build-time `OPENAI_API_KEY` never appears in the final image:
+The Python side is split into three stages so the final image receives only the ingest artifacts:
 
 1. `python-base` — installs Python deps, copies source, data, and the built frontend.
-2. `ingest` — `FROM python-base`, declares `ARG OPENAI_API_KEY`, runs `scripts/ingest.py`. Isolated so BuildKit only records the build-arg into this stage's layer history.
-3. `runtime` — `FROM python-base` (the final image). No `ARG OPENAI_API_KEY`. Receives only the ingest artifacts via `COPY --from=ingest /app/.chroma` and `COPY --from=ingest /app/src/api/static/points.json`.
+2. `ingest` — `FROM python-base`, runs `scripts/ingest.py` with the secret mounted.
+3. `runtime` — `FROM python-base` (the final image). Receives only the ingest artifacts via `COPY --from=ingest /app/.chroma` and `COPY --from=ingest /app/src/api/static/points.json`.
 
 Verify the final image is clean with:
 
@@ -43,14 +56,14 @@ docker history --no-trunc <image> | grep -i OPENAI || echo OK
 docker run --rm --entrypoint env <image> | grep -i OPENAI || echo OK
 ```
 
-Both should print `OK`. If you add a new build-time step that needs `OPENAI_API_KEY`, put it in the `ingest` stage — never in `runtime`.
+Both should print `OK`. If you add a new build-time step that needs `OPENAI_API_KEY`, put it in the `ingest` stage with the same secret mount — never in `runtime`.
 
 ## Deploy script
 
 `scripts/deploy.ps1` / `scripts/deploy-mac.sh` -- idempotent, re-runnable. Steps:
 
 1. Create resource group + ACR (Basic SKU, admin enabled)
-2. Build image in ACR with a timestamp tag (`yyyyMMddHHmmss`), passing `OPENAI_API_KEY` as a build arg (required for build-time ingestion)
+2. Build image in ACR with a timestamp tag (`yyyyMMddHHmmss`), passing `OPENAI_API_KEY` as a build secret (required for build-time ingestion)
 3. Retrieve ACR admin credentials
 4. Create Container App Environment if it does not already exist
 5. Create or update Azure Container App (target port 8000, external ingress, 0-3 replicas)
@@ -60,16 +73,16 @@ Required env var: `OPENAI_API_KEY`. Optional overrides: `APP_NAME`, `RESOURCE_GR
 
 ## Rotating `OPENAI_API_KEY`
 
-The key lives in two places: the build-time `--build-arg` (used by `scripts/ingest.py` in the `ingest` stage) and the Container App `openai-api-key` secret (consumed at runtime via `secretref`). Both are set from `$env:OPENAI_API_KEY` by `scripts/deploy.ps1` on each run.
+The key is used in two places: the build secret (read by `scripts/ingest.py` in the `ingest` stage, not stored) and the Container App `openai-api-key` secret (consumed at runtime via `secretref`). Both are set from `$env:OPENAI_API_KEY` by `scripts/deploy.ps1` on each run.
 
 Procedure:
 
 1. Create the new key in the OpenAI dashboard. Do not revoke the old one yet.
 2. `$env:OPENAI_API_KEY = "<new key>"; .\scripts\deploy.ps1` — rebuilds the image with a fresh timestamp tag and updates the runtime secret.
 3. Verify the runtime secret matches: `az containerapp secret show --name <app> --resource-group <rg> --secret-name openai-api-key --query value -o tsv`.
-4. Run one query end-to-end through the deployed app to confirm the new key authenticates against OpenAI.
-5. Only then revoke the old key in the OpenAI dashboard.
-6. Optional: `az acr repository delete --name <acr> --image <app>:<old-tag> --yes` for any image tags built before the multi-stage Dockerfile landed (commit ea33943). Older tags have the key in `ingest`-stage layer metadata; once the key is revoked they are inert.
+4. Restart the new revision: `az containerapp revision restart --name <app> --resource-group <rg> --revision <revision>`. The script sets the secret after it starts the new revision, and a running container keeps the value it started with.
+5. Run one query end-to-end through the deployed app, and check in the OpenAI dashboard that the new key was used. The old key still works at this point, so an answer alone proves nothing.
+6. Only then revoke the old key in the OpenAI dashboard.
 
 ## Auth script
 

@@ -88,7 +88,7 @@ echo "OPENAI_API_KEY=sk-..." > .env
 docker compose up
 ```
 
-The first run builds the image, which ingests the data into ChromaDB using your API key. Starting the container doesn't ingest anything: it only serves the application, at `http://localhost:8000`.
+The first run builds the image, which ingests the data into ChromaDB using your API key. The key is passed as a build secret, so it isn't printed in the build output or stored in the image. Starting the container doesn't ingest anything: it only serves the application, at `http://localhost:8000`.
 
 ### Local development
 
@@ -163,6 +163,7 @@ scripts/
   validate_data.py    # validate data/*.json integrity
 tests/
   fixtures/           # 5-app and 3-product subsets for fast test runs
+acr-task.yaml         # image build in Azure Container Registry, run by the deploy scripts
 docs/
   agent/              # concise reference docs loaded by AI agents during development
   overview/           # architecture decisions, dependency graphs
