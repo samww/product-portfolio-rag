@@ -3,9 +3,8 @@
 import argparse
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import get_args
 
-from src.evals.questions import QuestionType, load_questions
+from src.evals.questions import load_questions
 from src.evals.runner import (
     BASELINE_PATH,
     EvalResult,
@@ -14,6 +13,7 @@ from src.evals.runner import (
     make_baseline,
     run_suite,
     save_baseline,
+    scores_by_type,
 )
 
 _LABELS = {"pass": "Pass", "known_gap": "Known gap", "fail": "Fail", "error": "Error"}
@@ -40,15 +40,8 @@ def _print_result(result: EvalResult, show_answer: bool) -> None:
 
 def _print_scores(results: list[EvalResult]) -> None:
     print(f"\n{'':<14}{'Retrieval':<12}Answers")
-    for question_type in get_args(QuestionType):
-        rows = [r for r in results if r.type == question_type]
-        if not rows:
-            continue
-        retrieval = "-"
-        if question_type != "unanswerable":
-            passed = sum(bool(r.retrieval_score and r.retrieval_score.passed) for r in rows)
-            retrieval = f"{passed}/{len(rows)}"
-        print(f"{question_type:<14}{retrieval:<12}{sum(r.result == 'pass' for r in rows)}/{len(rows)}")
+    for question_type, retrieval, answers in scores_by_type(results):
+        print(f"{question_type:<14}{retrieval or '-':<12}{answers}")
 
 
 def _print_ids(label: str, results: list[EvalResult]) -> None:

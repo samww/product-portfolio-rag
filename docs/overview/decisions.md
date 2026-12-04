@@ -17,11 +17,9 @@ The vector store could be either ChromaDB (embedded, open-source) or Azure AI Se
 - ChromaDB runs inside the container with zero additional Azure resources, keeping the demo self-contained and cost-free at rest. Azure AI Search Basic tier costs ~$70/month minimum — unjustifiable for a demo that may sit idle.
 - Local ChromaDB makes the repo immediately runnable with `docker compose up` and a single API key — no Azure subscription required.
 
-**Mitigation:** The README acknowledges Azure AI Search as the production-appropriate alternative and explains the trade-off.
-
 **Trade-offs accepted:**
 - ChromaDB has no managed service guarantees, no built-in authentication, no enterprise scaling.
-- Data is regenerated from JSON on the first container start (~10 second delay). Subsequent starts are no-ops because `ingest.py` upserts by ID and exits early when the collection is already populated — acceptable for a demo.
+- The index is built from JSON into the Docker image, so changing the data means rebuilding the image — acceptable for a demo.
 
 ---
 
@@ -44,10 +42,10 @@ Two approaches:
 - Multi-hop retrieval introduces compounding error: if the first retrieval misses a dependency, the second pass cannot recover from it.
 - Pre-computed ROI and risk exposure are deterministic. LLM arithmetic across several retrieved documents is not reliable.
 - Single-document retrieval gives the model all context in one window with no coordination logic.
-- Ingestion cost is negligible: 44 documents, runs once at container start.
+- Ingestion cost is negligible: 44 documents, runs once per image build.
 
 **Trade-offs accepted:**
-- Product documents are larger after denormalisation (~600–900 tokens vs ~150 tokens bare). At this scale, not a concern.
+- Product documents are larger after denormalisation, but still average only ~140 tokens. At this scale, not a concern.
 - If application data changes, product documents must be re-ingested (`scripts/ingest.py --reset`).
 
 ---
@@ -57,7 +55,7 @@ Two approaches:
 **Status:** Accepted
 
 **Context:**
-Each application record is ~300–500 tokens. Each denormalised product record is ~600–900 tokens.
+Each application document is ~130–280 tokens. Each denormalised product document is ~120–160 tokens.
 
 **Decision:** No chunking. Each record is a single document in ChromaDB.
 
@@ -84,11 +82,11 @@ OpenAI offers three relevant embedding models: `text-embedding-ada-002` (legacy)
 
 **Reasons:**
 - `text-embedding-3-small` outperforms `ada-002` on MTEB benchmarks at lower cost per token.
-- At 44 documents with ~800 tokens each (~35k tokens total), the quality difference between `3-small` and `3-large` is negligible.
+- At 44 documents with ~160 tokens each (~7k tokens total), the quality difference between `3-small` and `3-large` is negligible.
 - `text-embedding-3-large` is 5× more expensive per token — cost-conscious model selection matters as a principle even when the absolute difference is small.
 - `ada-002` is explicitly legacy as of 2024.
 
-**Mitigation:** The model name is a single constant in `src/ingest/_indexer.py`, trivially swappable.
+**Mitigation:** The model name is a single constant in `src/rag/embeddings.py`, trivially swappable.
 
 ---
 
@@ -184,8 +182,11 @@ Related: "total ARR at risk from AuthService" lists 8 products ($25.1m) against 
 
 **Decision:** Keep semantic top-k for chat. The gap is deliberate: it is a live, reproducible demonstration of a core limitation of naive RAG, used as a talking point when presenting the project. The suggested-query chips that expose it stay unchanged.
 
-**Fix, if the limitation is ever to be removed:** send the full corpus to generation. All 44 documents total ~28k characters (~7k tokens), roughly $0.007 per query on Terra versus ~$0.0025 today, and every product document already carries its computed ROI and revenue at risk. Query routing (classify aggregate intent → metadata filter, as `/summarise` does via `retrieve_at_risk_docs`) or structured tool calls only become worthwhile at corpus sizes that no longer fit in context. With full context, the source chips would need rethinking: "retrieved but not cited" stops meaning anything when everything is retrieved.
+**Fix, if the limitation is ever to be removed:** the right fix depends on the size of the corpus.
+
+- **At 44 documents, send the full corpus to generation.** All 44 documents total ~28k characters (~7k tokens), roughly $0.007 per query on Terra versus ~$0.0025 today, and every product document already carries its computed ROI and revenue at risk. With full context, the source chips would need rethinking: "retrieved but not cited" stops meaning anything when everything is retrieved.
+- **At scale, when the corpus no longer fits in context, use a query plan.** The model turns the question into a structured query, such as "products, sorted by ROI, top 5". Code validates it and runs it in a database over every record, including any totals. The model then writes the answer from those results, with similarity search still used for explanatory questions. Overlapping capabilities are recorded only in free-text notes, so a query plan could find them only if they were first extracted into a field at ingest.
 
 **Trade-offs accepted:**
-- Unattended viewers of the deployed demo see incomplete answers to suggested queries without the accompanying explanation.
+- Chat still gives incomplete answers to three suggested queries, with no warning beside them. The Evals page (`/evals`) and the README explain the gap, but a viewer who opens neither can still be misled.
 - `/summarise` is unaffected — it already uses a metadata filter rather than semantic search.

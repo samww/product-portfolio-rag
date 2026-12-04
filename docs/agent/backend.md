@@ -70,12 +70,14 @@ Ports-and-adapters package owning the `/summarise` composition. Pure in-process;
 
 24 fixed questions run through the chat pipeline and scored without an LLM judge. Entry points: `scripts/eval.py` and the `/evals` endpoints (see api.md). Tests use fake clients and never call OpenAI.
 
+The suite doesn't cover `/summarise`. Answers can vary slightly between runs, so rerun a surprising result by ID before treating it as a regression.
+
 | Module | Responsibility |
 |---|---|
 | `questions.json` / `questions.py` | The questions, expected answers and required records, and their validation. Tests recompute every expected answer from `data/*.json`, and check that all suggested queries in the frontend are included word for word. |
 | `scorer.py` | `score_answer()` and `score_retrieval()`: deterministic, no network calls. |
 | `runner.py` | Runs questions four at a time and classifies each as Pass, Known gap, Fail or Error. A known gap is an aggregate question that fails with incomplete retrieval (ADR 8) and didn't pass in the baseline. Also loads and saves the baseline. `build_pipeline()` sets the OpenAI timeout: 60 seconds for the script, 30 for the API. |
-| `baseline.json` | Saved full run, with answers, date, models and `top_k`. Written only by `--update-baseline`; never edit it by hand. Changing a question's ID, type or wording needs a new baseline. |
+| `baseline.json` | Saved full run, with answers, date, models and `top_k`. Written only by `--update-baseline`; never edit it by hand. Changing a question's ID, type or wording needs a new baseline. If a new baseline changes the README's example queries or scores table, `tests/test_readme.py` fails and prints the text to paste in. |
 | `cli.py` | Arguments, report and exit code: 1 on any regression or error, 0 for failures already in the baseline. |
 
 ### API — `src/api/`

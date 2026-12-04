@@ -69,6 +69,13 @@ def test_runs_only_the_given_ids(run, capsys):
     assert RIGHT[QUESTION_TEXT["authservice-owner"]] in capsys.readouterr().out  # so a recheck can be read
 
 
+def test_scores_table_shows_only_the_question_types_that_ran(run, capsys):
+    assert run("mediameasurement-churn") == 0
+    lines = [line.split() for line in capsys.readouterr().out.splitlines()]
+    start = lines.index(["Retrieval", "Answers"])
+    assert lines[start + 1 : start + 3] == [["unanswerable", "-", "1/1"], []]
+
+
 def test_unknown_id_is_refused_before_any_call(chroma_collection, tmp_path, capsys):
     build = MagicMock()
     with pytest.raises(SystemExit) as exit_info:

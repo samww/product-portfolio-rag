@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 import chromadb
 from openai import OpenAI, OpenAIError
@@ -110,6 +110,22 @@ def run_suite(
     """Run the questions four at a time, yielding results in question order."""
     with ThreadPoolExecutor(max_workers=_CONCURRENT_TESTS) as pool:
         yield from pool.map(lambda q: run_question(q, pipeline, baseline), questions)
+
+
+def scores_by_type(results: Iterable[EvalResult]) -> Iterator[tuple[QuestionType, str | None, str]]:
+    """Yield each question type present with its retrieval and answer scores, such as "5/9".
+
+    The retrieval score is None for unanswerable questions, which have no required records.
+    """
+    results = list(results)
+    for question_type in get_args(QuestionType):
+        rows = [r for r in results if r.type == question_type]
+        if not rows:
+            continue
+        retrieval = None
+        if question_type != "unanswerable":
+            retrieval = f"{sum(bool(r.retrieval_score and r.retrieval_score.passed) for r in rows)}/{len(rows)}"
+        yield question_type, retrieval, f"{sum(r.result == 'pass' for r in rows)}/{len(rows)}"
 
 
 def make_baseline(results: list[EvalResult]) -> Baseline:

@@ -8,7 +8,7 @@ A Retrieval-Augmented Generation application for querying an enterprise applicat
 
 **Guided query chips** — eight pre-written queries grouped by theme (Risk, ROI, Governance, Explore) that walk through the most analytically interesting portfolio scenarios.
 
-**Structured risk summary** — `POST /summarise` runs an agentic pass over all high-risk and ownerless applications and returns a machine-readable `SummaryReport`: overall health rating, prioritised risk findings with recommended actions, and governance gaps.
+**Structured risk summary** — `POST /summarise` runs a structured analysis of all high-risk and ownerless applications and returns a machine-readable `SummaryReport`: overall health rating, prioritised risk findings with recommended actions, and governance gaps.
 
 **3D embedding visualisation** — `/embeddings` renders all 44 documents as a 3D scatter plot (PCA-reduced from 1536-dimensional embeddings). Type a query to project it into the same space, run the RAG stream, and see lines drawn to every cited document.
 
@@ -40,14 +40,29 @@ graph LR
 
 ## Example queries
 
-```
-Which applications are at Critical or High risk, and what is the vendor situation?
-How much revenue is exposed to the AuthService risk, directly and indirectly?
-Which products have the best ROI relative to their application costs?
-Which applications have no named owner?
-What modernisation has happened in the last two years, and what savings did it deliver?
-Are there any capability overlaps between applications that could be consolidated?
-```
+Queries marked *known gap* get incomplete answers by design, as [explained below](#evaluation-and-a-deliberate-limitation).
+
+- Which applications have a Critical or High risk rating? *(known gap)*
+- How much revenue is at risk from the DataLicensing product's infrastructure dependencies?
+- Which products have the highest ROI relative to their application costs? *(known gap)*
+- Which applications have no named owner?
+- Which applications have been recently modernised and what savings did that deliver?
+- Are there applications with overlapping capabilities that could be consolidated? *(known gap)*
+
+## Evaluation and a deliberate limitation
+
+The **Evals** page (`/evals`) runs 24 fixed questions against the live pipeline, scoring retrieval and answers separately. The same suite runs from the command line: `uv run python scripts/eval.py`.
+
+| Question type | Retrieval | Answers |
+|---|---|---|
+| Lookup | 6/6 | 6/6 |
+| Dependency | 6/6 | 6/6 |
+| Aggregate | 5/9 | 5/9 |
+| Unanswerable | Not scored | 3/3 |
+
+**Aggregate questions fail by design.** Chat retrieves the 8 applications and 8 products most similar to the question, so questions that need every record ("highest ROI", "list all…") can get confident but incomplete answers. I kept this gap to show where basic RAG breaks down, and the evals measure it.
+
+**At scale**, I'd fix it with a query plan: the model turns the question into a structured query, code runs it over every record, and the model writes the answer from the results. See [ADR 8](docs/overview/decisions.md#adr-8-semantic-top-k-retained-for-chat-despite-incomplete-aggregate-answers).
 
 ## Stack
 
@@ -73,7 +88,7 @@ echo "OPENAI_API_KEY=sk-..." > .env
 docker compose up
 ```
 
-On first startup the container ingests data into ChromaDB (~10 seconds). Subsequent starts skip ingest if data already exists, then serve the application at `http://localhost:8000`.
+The first run builds the image, which ingests the data into ChromaDB using your API key. Starting the container doesn't ingest anything: it only serves the application, at `http://localhost:8000`.
 
 ### Local development
 
@@ -133,6 +148,7 @@ src/
     _indexer.py       # (internal) embed + upsert into ChromaDB; produce PCA artifact
   rag/                # retriever, generator, prompts, models
     summary/          # SummaryService — ports & adapters for /summarise composition
+  evals/              # eval questions, scorer, runner and saved baseline
   api/                # FastAPI app, routes, API-layer models
   frontend/           # React + Vite frontend
 data/
@@ -140,6 +156,7 @@ data/
   products.json       # 14 product records
 scripts/
   ingest.py           # ingestion entry point
+  eval.py             # run the evals (calls OpenAI)
   start.sh            # container entrypoint (starts uvicorn; ingestion runs at image build time)
   deploy.ps1          # deploy to Azure Container Apps
   setup_auth.ps1      # enable Easy Auth on deployed app
@@ -207,7 +224,7 @@ Then add the three printed values as GitHub repository secrets: `AZURE_CLIENT_ID
 
 | Path | Contents |
 |---|---|
-| `docs/overview/decisions.md` | Architecture Decision Records — ChromaDB vs Azure AI Search, denormalised products, no chunking, embedding model choice, deterministic enrichment in `/summarise` |
+| `docs/overview/decisions.md` | Architecture Decision Records — ChromaDB vs Azure AI Search, denormalised products, no chunking, embedding model choice, deterministic enrichment in `/summarise`, why chat keeps top-k retrieval despite incomplete aggregate answers (ADR 8) |
 | `docs/overview/dependencies.md` | Mermaid dependency diagrams for all 30 applications and 14 products |
 | `docs/agent/backend.md` | Backend architecture, request flow, module map |
 | `docs/agent/frontend.md` | Frontend architecture, routing, component map, test conventions |
