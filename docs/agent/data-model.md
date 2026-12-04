@@ -11,6 +11,8 @@
 
 The full inventory is in `data/applications.json` and `data/products.json`.
 
+Money fields hold **whole dollars** in the JSON and in the embedded document text (`6200000` is $6.2m). Only the `/summarise` fields ending in `_000s` are in thousands: despite their names, `cost_000s` and `arr_000s` in the ChromaDB metadata and `points.json` hold whole dollars.
+
 ## Application schema
 
 Stored as structured text in ChromaDB. ChromaDB metadata per doc: `doc_type="application"`, `risk_rating`, `owner`.
@@ -24,13 +26,13 @@ Stored as structured text in ChromaDB. ChromaDB metadata per doc: `doc_type="app
 | Owner | Empty string for ownerless apps |
 | Risk Rating | Critical / High / Medium / Low |
 | Status | Active / Legacy / Sunset planned / End-of-life 2025 / End-of-life 2026 |
-| Annual Cost Workforce ($000s) | |
-| Annual Cost Licenses ($000s) | |
-| Annual Cost Cloud ($000s) | |
-| Annual Cost Total ($000s) | Sum of above three |
+| Annual Cost Workforce ($) | |
+| Annual Cost Licenses ($) | |
+| Annual Cost Cloud ($) | |
+| Annual Cost Total ($) | Sum of above three |
 | Dependencies | App names this depends on |
 | Dependents | App names that depend on this |
-| ARR at Risk ($000s) | Computed at ingestion: sum of ARR across all products that have this app in their transitive `apps_at_risk` list — embedded in the chunk as `ARR at Risk:` so the LLM can use it in `/summarise` output |
+| ARR at Risk ($) | Computed at ingestion: sum of ARR across all products that have this app in their transitive `apps_at_risk` list — embedded in the chunk as `ARR at Risk:` so the LLM can use it in `/summarise` output |
 | Notes | Operational context, known issues |
 
 ## Product schema
@@ -42,15 +44,15 @@ Products are **denormalised at ingestion time** by `src/ingest/_joiner.py` — d
 | Name | products.json |
 | Division | products.json |
 | Description | products.json |
-| ARR ($000s) | products.json |
+| ARR ($) | products.json |
 | Dependent Applications | products.json |
-| Total Application Cost ($000s) | Computed: sum of Annual Cost Total across dependent apps |
-| ROI Ratio | Computed: ARR / Total Application Cost, rounded to 2dp |
+| Total Application Cost ($) | Computed: sum of Annual Cost Total across dependent apps |
+| ROI Ratio | Computed: ARR / Total Application Cost, shown to 3dp (2dp in Cost Assessment) |
 | Cost Assessment | Computed: explicit cost-vs-revenue summary — "Cost-negative: application costs ($X) exceed ARR ($Y) by $Z — this product is loss-making on application costs alone" when ROI < 1, otherwise "ARR exceeds application costs (ROI Ratio: X.XX)" |
 | Highest Application Risk | Computed: worst risk rating across dependent apps |
 | Applications At Risk | Computed: dependent apps with High or Critical risk |
 | Applications End Of Life | Computed: dependent apps with EOL status |
-| Revenue At Risk ($000s) | Product's full ARR, flagged when any dependent app is High/Critical/EOL |
+| Revenue At Risk ($) | Product's full ARR, flagged when any dependent app is High/Critical/EOL |
 
 ## Key risk scenarios
 
@@ -58,7 +60,7 @@ Intentionally designed into the data — these drive the demo queries and the `/
 
 | Scenario | Detail |
 |---|---|
-| Critical risk | AuthService — vendor EOL Q2 2026; directly depended on by 8 apps |
+| Critical risk | AuthService — vendor EOL Q2 2026; directly depended on by 15 apps |
 | Shared platform risk | CoreDataWarehouse has a runtime dependency on AuthService — propagates risk indirectly to 9 of 14 products |
 | EOL dependency | CallCentre Suite (EOL 2026) — depended on by FieldworkServices ($1.6m ARR) |
 | Ownerless apps | ContractVault, ForecastTool, OffboardingFlow — `owner` is empty string |

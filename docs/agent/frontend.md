@@ -1,6 +1,6 @@
 # Frontend — architecture & component map
 
-Build output: `npm run build` compiles to `src/api/static/` (consumed by FastAPI `StaticFiles` mount in production). Dev server proxies `/query`, `/health`, `/summarise`, and `/embeddings/project` to `http://localhost:8000`.
+Build output: `npm run build` compiles to `src/api/static/` (consumed by FastAPI `StaticFiles` mount in production). Dev server proxies `/query`, `/health`, `/summarise`, `/embeddings/project`, `/evals/results` and `/evals/run` to `http://localhost:8000`. Proxy keys match by prefix, so a key of `/evals` would also catch the page.
 
 ## Routing
 
@@ -11,11 +11,12 @@ Layout          ← shared wrapper: Navbar + <Outlet />
   /             → HomePage
   /summary      → SummaryPage
   /embeddings   → LazyEmbeddingsPage (React.lazy + Suspense wrapper around EmbeddingsPage)
+  /evals        → EvalsPage
 ```
 
 **Layout** provides the dark `bg-slate-950` shell and the persistent `Navbar`. Pages only need to render their own content div.
 
-**Navbar** — top bar with links to all three routes. Uses `NavLink` with `aria-current="page"` on the active route. Hamburger on mobile.
+**Navbar** — top bar with links to all four routes. Uses `NavLink` with `aria-current="page"` on the active route. Hamburger on mobile.
 
 Tests that need routing context use `createMemoryRouter(routes)` (full app) or `MemoryRouter` (isolated component).
 
@@ -52,6 +53,17 @@ Risk report page. State: `summary: SummaryReportData | null`, `isSummarising`.
 
 Split across: `EmbeddingsPage.tsx` (data-fetch, session wiring, legend), `EmbeddingsScene.tsx` (Three.js sub-components), `EmbeddingsPage.utils.ts` (pure helpers/types).
 
+### EvalsPage (`/evals`)
+
+Saved eval results, with live runs. All state is in `useEvals()` from `src/lib/evals/`.
+
+- On mount: fetches `/evals/results`. Opening the page never calls OpenAI
+- **Run** runs one test; **Run evals** runs all of them, four at a time, and stops sending tests when the visitor leaves the page
+- Each row has a `saved` result (baseline) and a `current` one (latest live result, or the saved one). Tiles, rows and details show `current`; a row says "Saved result: …" when its result category differs
+- The header counts live results, including errors, and says the rest are saved
+- A failed request becomes an error result in its own row, so the other tests continue
+- Live results are lost on leaving or reloading the page, so the Embeddings link opens in a new tab
+
 
 ## Components
 
@@ -64,6 +76,10 @@ Split across: `EmbeddingsPage.tsx` (data-fetch, session wiring, legend), `Embedd
 | `RetrievedContext` | Collapsible panel showing raw retrieved document chunks. Hidden by default. |
 | `SummaryReport` | Risk summary table (desktop) + card list (mobile). Expandable rows show product exposures. Risk pills colour-coded by severity. Sorts findings by `revenue_at_risk_000s` descending. |
 | `EmbeddingsQueryBar` | Query input bound to `?q=` search param (300ms debounce), Ask button, streamed answer display, and `QueryChips` reuse. Lives in `src/components/EmbeddingsQueryBar.tsx`. |
+| `EvalTiles` | Retrieval and answer scores for each question type. |
+| `EvalPanels` | Static text: why aggregate questions fail, and how to fix that at scale. |
+| `EvalTable` | Results grouped by question type. One table whose rows stack into cards on mobile, so there is no second layout in the DOM. |
+| `EvalDetails` | Expanded row: expected and actual answers, what was missing, and a link to the question on the Embeddings page. |
 
 
 ## Lib
@@ -96,6 +112,16 @@ snapshot(): QuerySessionState
 ```
 
 `useQuerySession(transport?)` returns `QuerySessionState & { ask, cancel, reset }`.
+
+### `evals/` — `src/lib/evals/`
+
+| File | Role |
+|---|---|
+| `types.ts` | Hand-written types for the parts of the evals API the page reads. Keep in step with `src/evals/` |
+| `api.ts` | `fetchSavedResults()` and `runTest()`, which returns an error result instead of throwing |
+| `useEvals.ts` | React hook: saved and live results, running tests, the four-at-a-time full run |
+| `questionTypes.ts` | Question types in display order, with labels |
+| `index.ts` | Barrel |
 
 
 ## Test conventions

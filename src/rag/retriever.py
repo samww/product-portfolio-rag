@@ -5,6 +5,9 @@ from typing import Callable
 
 import chromadb
 
+# Chat retrieves this many applications and this many products (ADR 8).
+CHAT_TOP_K = 8
+
 
 @dataclass
 class RetrievedDoc:
@@ -83,7 +86,7 @@ def retrieve_at_risk_docs(collection: chromadb.Collection) -> list[RetrievedDoc]
 def retrieve_by_vector(
     query_embedding: list[float],
     collection: chromadb.Collection,
-    top_k: int = 8,
+    top_k: int = CHAT_TOP_K,
 ) -> list[RetrievedDoc]:
     """Return top_k applications + top_k products sorted by distance for a pre-computed embedding."""
     app_docs = _query_where(query_embedding, collection, top_k, {"doc_type": "application"})
@@ -97,7 +100,7 @@ def retrieve(
     query: str,
     collection: chromadb.Collection,
     embed: Callable[[list[str]], list[list[float]]],
-    top_k: int = 8,
+    top_k: int = CHAT_TOP_K,
 ) -> list[RetrievedDoc]:
     """Embed query and delegate to retrieve_by_vector."""
     return retrieve_by_vector(embed([query])[0], collection, top_k)

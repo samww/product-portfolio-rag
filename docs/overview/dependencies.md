@@ -664,7 +664,7 @@ graph LR
 
 | Chain | ARR exposed | Why it matters |
 |---|---|---|
-| **AuthService** (Critical, vendor EOL Q2 2026) → directly used by 8 apps | — | Platform-wide blast radius if not replaced |
+| **AuthService** (Critical, vendor EOL Q2 2026) → directly used by 15 apps | — | Platform-wide blast radius if not replaced |
 | **CoreDataWarehouse** → AuthService runtime dep | — | CDW write operations blocked if AuthService fails |
 | **DataLicensing** → CoreDataWarehouse → AuthService (indirect) | **$6.2m** | Highest-revenue product exposed via two-hop dependency |
 | **TechnologyAdoption** → AuthService (direct) | **$3.3m** | Direct Critical-risk exposure |

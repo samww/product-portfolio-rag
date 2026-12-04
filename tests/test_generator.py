@@ -210,3 +210,12 @@ def test_generate_answer_uses_system_prompt():
     system_messages = [m for m in messages if m["role"] == "system"]
     assert system_messages, "No system message found in OpenAI call"
     assert SYSTEM_PROMPT in system_messages[0]["content"]
+
+
+def test_streaming_sends_the_same_request_as_generate_answer():
+    docs = _make_docs("AuthService", "ForecastTool")
+    plain, streaming = _stub_openai("Some answer."), _stub_streaming_openai(["Hello"])
+    generate_answer("any query", docs, plain)
+    list(generate_answer_stream("any query", docs, streaming))
+    sent = plain.chat.completions.create.call_args.kwargs
+    assert streaming.chat.completions.create.call_args.kwargs == {**sent, "stream": True}

@@ -5,6 +5,7 @@ const navLinks = [
   { to: '/', label: 'Query' },
   { to: '/summary', label: 'Risk Summary' },
   { to: '/embeddings', label: 'Embeddings' },
+  { to: '/evals', label: 'Evals' },
 ]
 
 export function Navbar() {

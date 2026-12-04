@@ -1,0 +1,188 @@
+[
+  {
+    "id": "authservice-owner",
+    "type": "lookup",
+    "question": "Who owns AuthService?",
+    "names": ["Platform Engineering"],
+    "records": ["AuthService"]
+  },
+  {
+    "id": "coredatawarehouse-cost",
+    "type": "lookup",
+    "question": "What is the total annual cost of CoreDataWarehouse?",
+    "figures": [1200000],
+    "records": ["CoreDataWarehouse"]
+  },
+  {
+    "id": "billingengine-technology",
+    "type": "lookup",
+    "question": "What technology is BillingEngine built with?",
+    "names": ["Python", "FastAPI", "PostgreSQL", "Sage Intacct"],
+    "records": ["BillingEngine"]
+  },
+  {
+    "id": "mediameasurement-arr",
+    "type": "lookup",
+    "question": "What is the annual recurring revenue of MediaMeasurement?",
+    "figures": [5100000],
+    "records": ["MediaMeasurement"]
+  },
+  {
+    "id": "callcentre-contract-end",
+    "type": "lookup",
+    "question": "When does the Genesys PureConnect contract for CallCentre Suite expire?",
+    "names": ["December 2026"],
+    "records": ["CallCentre Suite"]
+  },
+  {
+    "id": "consumerpanel-roi",
+    "type": "lookup",
+    "question": "What is the ROI ratio of ConsumerPanel?",
+    "figures": [1.769],
+    "records": ["ConsumerPanel"]
+  },
+  {
+    "id": "datalicensing-revenue-at-risk",
+    "type": "dependency",
+    "question": "How much revenue is at risk from the DataLicensing product's infrastructure dependencies?",
+    "names": ["CoreDataWarehouse", "AuthService"],
+    "figures": [6200000],
+    "records": ["DataLicensing", ["CoreDataWarehouse", "AuthService"]]
+  },
+  {
+    "id": "authservice-revenue-at-risk",
+    "type": "dependency",
+    "question": "What is the total revenue at risk from AuthService?",
+    "figures": [43800000],
+    "records": ["AuthService"]
+  },
+  {
+    "id": "callcentre-products",
+    "type": "dependency",
+    "question": "Which product depends on CallCentre Suite, and how much revenue does that put at risk?",
+    "names": ["FieldworkServices"],
+    "figures": [1600000],
+    "complete_list": true,
+    "records": ["FieldworkServices"]
+  },
+  {
+    "id": "clientportal-dependencies",
+    "type": "dependency",
+    "question": "Which applications does ClientPortal depend on directly?",
+    "names": ["ReportFactory", "AuthService", "APIGateway"],
+    "complete_list": true,
+    "records": ["ClientPortal"]
+  },
+  {
+    "id": "samplerouter-dependents",
+    "type": "dependency",
+    "question": "Which applications depend directly on SampleRouter?",
+    "names": ["FieldOps", "DiaryTracker", "CallCentre Suite"],
+    "complete_list": true,
+    "records": ["SampleRouter"]
+  },
+  {
+    "id": "longitudinalstudies-authservice-link",
+    "type": "dependency",
+    "question": "LongitudinalStudies does not use AuthService directly. Which of its direct dependencies connects it to AuthService?",
+    "names": ["CoreDataWarehouse"],
+    "records": ["LongitudinalStudies", ["CoreDataWarehouse", "AuthService"]]
+  },
+  {
+    "id": "critical-or-high-risk",
+    "type": "aggregate",
+    "question": "Which applications have a Critical or High risk rating?",
+    "names": ["AuthService", "CallCentre Suite", "ForecastTool"],
+    "complete_list": true,
+    "records": ["AuthService", "CallCentre Suite", "ForecastTool"]
+  },
+  {
+    "id": "highest-roi",
+    "type": "aggregate",
+    "question": "Which products have the highest ROI relative to their application costs?",
+    "names": ["DataLicensing", "MediaMeasurement", "ConsumerPanel"],
+    "records": ["DataLicensing", "MediaMeasurement", "ConsumerPanel"]
+  },
+  {
+    "id": "costs-exceed-revenue",
+    "type": "aggregate",
+    "question": "Are there any products where application costs exceed the revenue they support?",
+    "names": [
+      "CompetitiveIntelligence", "HealthcareResearch", "FieldworkServices",
+      "LongitudinalStudies", "CorporateReporting", "PublicAffairsResearch"
+    ],
+    "complete_list": true,
+    "records": [
+      "CompetitiveIntelligence", "HealthcareResearch", "FieldworkServices",
+      "LongitudinalStudies", "CorporateReporting", "PublicAffairsResearch"
+    ]
+  },
+  {
+    "id": "no-named-owner",
+    "type": "aggregate",
+    "question": "Which applications have no named owner?",
+    "names": ["ContractVault", "ForecastTool", "OffboardingFlow"],
+    "complete_list": true,
+    "records": ["ContractVault", "ForecastTool", "OffboardingFlow"]
+  },
+  {
+    "id": "approaching-end-of-life",
+    "type": "aggregate",
+    "question": "Which applications are approaching end-of-life?",
+    "names": ["CallCentre Suite"],
+    "complete_list": true,
+    "records": ["CallCentre Suite"]
+  },
+  {
+    "id": "recently-modernised",
+    "type": "aggregate",
+    "question": "Which applications have been recently modernised and what savings did that deliver?",
+    "names": ["ReportFactory"],
+    "figures": [118000],
+    "records": ["ReportFactory"]
+  },
+  {
+    "id": "overlapping-capabilities",
+    "type": "aggregate",
+    "question": "Are there applications with overlapping capabilities that could be consolidated?",
+    "names": [["PanelIQ", "SegmentBuilder"], ["InsightHub", "ClientPortal"], ["ForecastTool", "WorkforceModel"]],
+    "records": [["PanelIQ", "SegmentBuilder"], ["InsightHub", "ClientPortal"], ["ForecastTool", "WorkforceModel"]]
+  },
+  {
+    "id": "coredatawarehouse-products",
+    "type": "aggregate",
+    "question": "Which products depend directly on CoreDataWarehouse?",
+    "names": [
+      "BrandTracking Platform", "CustomerSatisfaction Suite", "MediaMeasurement", "AudienceAnalytics",
+      "CompetitiveIntelligence", "RetailInsights", "HealthcareResearch", "LongitudinalStudies", "DataLicensing"
+    ],
+    "complete_list": true,
+    "records": [
+      "BrandTracking Platform", "CustomerSatisfaction Suite", "MediaMeasurement", "AudienceAnalytics",
+      "CompetitiveIntelligence", "RetailInsights", "HealthcareResearch", "LongitudinalStudies", "DataLicensing"
+    ]
+  },
+  {
+    "id": "hr-applications",
+    "type": "aggregate",
+    "question": "Which applications belong to the HR division?",
+    "names": ["WorkforceModel", "LearningPortal", "OrgDesigner", "OnboardingFlow", "OffboardingFlow"],
+    "complete_list": true,
+    "records": ["WorkforceModel", "LearningPortal", "OrgDesigner", "OnboardingFlow", "OffboardingFlow"]
+  },
+  {
+    "id": "mediameasurement-churn",
+    "type": "unanswerable",
+    "question": "What is the customer churn rate for MediaMeasurement?"
+  },
+  {
+    "id": "datalicensing-arr-2023",
+    "type": "unanswerable",
+    "question": "What was DataLicensing's annual recurring revenue in 2023?"
+  },
+  {
+    "id": "insighthub-region",
+    "type": "unanswerable",
+    "question": "Which cloud region does InsightHub run in?"
+  }
+]

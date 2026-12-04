@@ -15,6 +15,9 @@ export default defineConfig({
       '/health': 'http://localhost:8000',
       '/summarise': 'http://localhost:8000',
       '/embeddings/project': 'http://localhost:8000',
+      // Not '/evals': keys match by prefix, so that would also catch the page itself.
+      '/evals/results': 'http://localhost:8000',
+      '/evals/run': 'http://localhost:8000',
     },
   },
   test: {

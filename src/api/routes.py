@@ -1,14 +1,17 @@
 """API route handlers."""
 
 import json
+import logging
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
-from src.api.models import QueryRequest, QueryResponse
+from src.api.models import EvalResultsResponse, QueryRequest, QueryResponse
+from src.evals.questions import load_questions
+from src.evals.runner import EvalResult, build_pipeline, load_baseline, run_question
 from src.rag.generator import generate_answer, generate_answer_stream
 from src.rag.models import SummaryReport
-from src.rag.retriever import retrieve, retrieve_by_vector, parse_doc_source
+from src.rag.retriever import CHAT_TOP_K, retrieve, retrieve_by_vector, parse_doc_source
 from src.ingest.pca import project
 
 router = APIRouter()
@@ -38,7 +41,7 @@ async def summarise(request: Request):
 
 
 @router.get("/query/stream")
-async def query_stream(query: str, top_k: int = 8, request: Request = None):
+async def query_stream(query: str, top_k: int = CHAT_TOP_K, request: Request = None):
     docs = retrieve(
         query,
         request.app.state.collection,
@@ -81,3 +84,28 @@ async def embeddings_project(body: QueryRequest, request: Request):
     xyz = project(request.app.state.pca_artifact, [embedding])[0].tolist()
     docs = retrieve_by_vector(embedding, request.app.state.collection, body.top_k)
     return {"projected_xyz": xyz, "top_k_ids": [doc.id for doc in docs]}
+
+
+_EVAL_TIMEOUT_SECONDS = 30  # per attempt; the SDK retries twice, and its default timeout is 10 minutes
+
+
+# The evals handlers are plain functions, so FastAPI runs them in threads and tests can overlap.
+@router.get("/evals/results", response_model=EvalResultsResponse)
+def eval_results():
+    return EvalResultsResponse(questions=load_questions(), baseline=load_baseline())
+
+
+@router.post("/evals/run/{test_id}", response_model=EvalResult)
+def eval_run(test_id: str, request: Request):
+    question = next((q for q in load_questions() if q.id == test_id), None)
+    if question is None:
+        raise HTTPException(status_code=404, detail="Unknown test ID")
+    state = request.app.state
+    if state.collection.count() == 0:
+        raise HTTPException(status_code=503, detail="The index is empty — run scripts/ingest.py")
+    pipeline = build_pipeline(state.collection, state.openai_client, _EVAL_TIMEOUT_SECONDS)
+    result = run_question(question, pipeline, load_baseline())
+    if result.error:
+        logging.warning("Eval %s could not run: %s", test_id, result.error)
+        result.error = result.error.split(":")[0]  # OpenAI's message can name the account, so visitors see only the type
+    return result
