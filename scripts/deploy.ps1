@@ -41,18 +41,19 @@ $Image = "$AcrServer/${AppName}:$Tag"
 Write-Host "Building image $Image ..."
 # --no-logs: az crashes streaming non-ASCII build output (e.g. Vite's check mark) through a cp1252
 # console, and its bundled Python ignores PYTHONIOENCODING/PYTHONUTF8. It still waits for the run.
-$Run = az acr build `
+$Run = az acr run `
     --registry $AcrName `
     --resource-group $ResourceGroup `
-    --image "${AppName}:$Tag" `
-    --build-arg "OPENAI_API_KEY=$OpenAiApiKey" `
+    --file acr-task.yaml `
+    --set "image=${AppName}:$Tag" `
+    --set-secret "openai_api_key=$OpenAiApiKey" `
     --no-logs `
     --query "{runId:runId, status:status}" `
     -o json `
     $RepoRoot | ConvertFrom-Json
-Assert-AzSuccess 'acr build'
+Assert-AzSuccess 'acr run'
 if ($Run.status -ne 'Succeeded') {
-    throw "acr build run $($Run.runId) finished with status $($Run.status). Logs: az acr task logs --registry $AcrName --run-id $($Run.runId)"
+    throw "acr run $($Run.runId) finished with status $($Run.status). Logs: az acr task logs --registry $AcrName --run-id $($Run.runId)"
 }
 Write-Host "Build run $($Run.runId) succeeded"
 

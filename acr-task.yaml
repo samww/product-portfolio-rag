@@ -1,0 +1,12 @@
+# Image build for Azure Container Registry, run by scripts/deploy.ps1 and scripts/deploy-mac.sh.
+# A task file rather than `az acr build`, which uses the legacy builder and can't mount secrets.
+# The scripts pass image with --set and openai_api_key with --set-secret.
+version: v1.1.0
+stepTimeout: 1800
+steps:
+  - build: -t $Registry/{{.Values.image}} --secret id=openai_api_key,env=OPENAI_API_KEY -f Dockerfile .
+    env:
+      - DOCKER_BUILDKIT=1
+      - OPENAI_API_KEY={{.Values.openai_api_key}}
+  - push:
+      - $Registry/{{.Values.image}}
