@@ -9,6 +9,9 @@ __pycache__/
 # Per-user Claude Code settings
 .claude/settings.local.json
 
+# Local audit handoffs and reports (docs/agent/audit.md)
+scratch/
+
 # Project-specific generated directories
 chroma_data/
 .chroma/
