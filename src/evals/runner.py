@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 from src.evals.questions import Question, QuestionType
 from src.evals.scorer import AnswerScore, RetrievalScore, score_answer, score_retrieval
-from src.rag.embeddings import EMBEDDING_MODEL
+from src.rag.embeddings import EMBEDDING_MODEL, build_embed
 from src.rag.generator import CHAT_MODEL, generate_answer
 from src.rag.retriever import CHAT_TOP_K, parse_doc_source, retrieve
 
@@ -30,6 +30,12 @@ class Pipeline:
     collection: chromadb.Collection
     embed: Callable[[list[str]], list[list[float]]]
     openai_client: OpenAI
+
+
+def build_pipeline(collection: chromadb.Collection, openai_client: OpenAI, timeout: float) -> Pipeline:
+    """Build a pipeline whose OpenAI calls each give up after timeout seconds, leaving openai_client unchanged."""
+    limited = openai_client.with_options(timeout=timeout)
+    return Pipeline(collection, build_embed(limited), limited)
 
 
 class EvalResult(BaseModel):

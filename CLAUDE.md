@@ -37,7 +37,7 @@ All frontend commands must run from `src/frontend/`, not repo root:
 | # | Slice | Issue | Status |
 |---|---|---|---|
 | 1 | Eval suite, command line and baseline | #102 | ✅ Complete |
-| 2 | Evals page: saved results, explanation and live runs | #103 | ⏳ Todo |
+| 2 | Evals page: saved results, explanation and live runs | #103 | ✅ Complete |
 | 3 | README, ADR and agent docs | #104 | ⏳ Todo |
 
 ## Agent docs (load as needed)

@@ -9,6 +9,10 @@
 | `GET` | `/query/stream` | Live | Streaming RAG response via SSE |
 | `POST` | `/summarise` | Live | Structured risk summary — no request body, no streaming |
 | `POST` | `/embeddings/project` | Live | Projects a query into PCA space and returns top-k IDs |
+| `GET` | `/evals/results` | Live | Eval questions and the saved baseline — never calls OpenAI |
+| `POST` | `/evals/run/{test_id}` | Live | Runs one eval question live and scores it — no request body |
+
+No API route may use `/evals` itself: that path serves the page.
 
 No list endpoints (`/applications`, `/products`) — the frontend uses pre-written query chips instead.
 
@@ -78,6 +82,22 @@ top_k_ids: list[str]         # document IDs of the top-k nearest neighbours
 ```
 
 Returns `503` with `{"detail": "PCA artifact not found — run scripts/ingest.py"}` if `app.state.pca_artifact` is `None` (ingest has not been run).
+
+### `EvalResultsResponse` — response from `GET /evals/results`
+```python
+questions: list[Question]    # src/evals/questions.py; figures are Decimals, sent as strings
+baseline: Baseline           # src/evals/runner.py; the contents of baseline.json
+```
+
+### `EvalResult` — response from `POST /evals/run/{test_id}`
+
+Defined in `src/evals/runner.py`. `result` is `"pass"`, `"known_gap"`, `"fail"` or `"error"`.
+
+- Accepts only the IDs in `questions.json`; any other returns `404` without calling OpenAI. An empty index returns `503`.
+- An OpenAI failure is a `200` with `result: "error"`. `error` holds only the exception type, because OpenAI's message can name the account; the full text is logged.
+- Each OpenAI attempt times out after 30 seconds (`_EVAL_TIMEOUT_SECONDS` in `routes.py`), and the SDK retries twice.
+- Never changes `baseline.json`.
+- Both evals handlers are plain `def`, so FastAPI runs them in threads and tests can overlap. Don't make them `async def`.
 
 ## SSE stream format — `GET /query/stream`
 
